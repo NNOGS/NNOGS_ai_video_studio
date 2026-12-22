@@ -1,6 +1,7 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
+
 
 const navigation = [
   { name: 'Dashboard', icon: '▦' },
@@ -15,7 +16,34 @@ function App() {
   const [aspectRatio, setAspectRatio] = useState('16:9')
   const [duration, setDuration] = useState('10 seconds')
   const [resolution, setResolution] = useState('1080p')
-  const [model, setModel] = useState('Select AI model')
+  const [model, setModel] = useState('Select AI model') 
+
+  const [backendStatus, setBackendStatus] = useState('checking')
+
+  useEffect(() => {
+  const checkBackend = async () => {
+    try {
+      const response = await fetch('/api/health')
+
+      if (!response.ok) {
+        throw new Error('Backend connection failed')
+      }
+
+      const data = await response.json()
+
+      setBackendStatus(data.status === 'healthy' ? 'connected' : 'offline')
+    } catch {
+      setBackendStatus('offline')
+    }
+  }
+
+  checkBackend()
+
+  const interval = setInterval(checkBackend, 10000)
+
+  return () => clearInterval(interval)
+}, [])
+
 
   return (
     <div className="app-shell">
@@ -81,10 +109,13 @@ function App() {
           </div>
 
           <div className="topbar-right">
-            <span className="status-indicator">
-              <span className="status-dot" />
-              Studio ready
-            </span>
+            <span className={`status-indicator ${backendStatus}`}>
+  		<span className="status-dot" />
+
+  		{backendStatus === 'checking' && 'Checking backend...'}
+  		{backendStatus === 'connected' && 'Backend connected'}
+  		{backendStatus === 'offline' && 'Backend offline'}
+	    </span>
             <button className="notification-button" aria-label="Notifications">
               ♧
             </button>

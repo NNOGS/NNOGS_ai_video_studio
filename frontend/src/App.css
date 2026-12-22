@@ -224,6 +224,20 @@
   background: #34d399;
 }
 
+/* Backend connection states */
+
+.status-indicator.connected .status-dot {
+  background: #34d399;
+}
+
+.status-indicator.checking .status-dot {
+  background: #fbbf24;
+}
+
+.status-indicator.offline .status-dot {
+  background: #f87171;
+}
+
 .notification-button {
   width: 34px;
   height: 34px;
