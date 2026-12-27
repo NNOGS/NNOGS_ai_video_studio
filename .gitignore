@@ -32,6 +32,14 @@ Desktop.ini
 tmp/
 temp/
 
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+
 # Generated media
 media/generated/
 media/exports/
